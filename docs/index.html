@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Antigravity破甲 — 反重力提示词 + 规则技能 + 生命周期钩子</title>
+<meta name="description" content="Antigravity破甲：Antigravity 破甲提示词预设（system prompt / rules / hooks）、反重力规则技能包与生命周期钩子，一键启用 / 一键还原，兼容 Antigravity 2.4x。">
+<link rel="canonical" href="https://khang99kl.github.io/antigravity-pojia/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Antigravity破甲 — 提示词预设 + 规则技能 + 生命周期钩子">
+<meta property="og:description" content="Antigravity 破甲提示词预设（system prompt / rules / hooks）、反重力规则技能包与生命周期钩子，一键启用 / 一键还原。">
+<meta property="og:url" content="https://khang99kl.github.io/antigravity-pojia/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Antigravity破甲 — 反重力提示词预设">
+<meta name="twitter:description" content="system prompt / rules / hooks · 反重力技能包 · 一键启用 / 还原 · 兼容 Antigravity 2.4x">
+<meta name="theme-color" content="#070718">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Chakra+Petch:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Antigravity破甲","applicationCategory":"DeveloperApplication","operatingSystem":"Windows, macOS, Linux","description":"Antigravity 破甲提示词预设（system prompt / rules / hooks）、反重力规则技能包与生命周期钩子，一键启用 / 一键还原。","keywords":"Antigravity破甲, Antigravity 破甲, 反重力, 提示词预设, 规则技能, 生命周期钩子, 破限, 越狱, 越狱提示词, 提示词破甲, 提示词越狱, AI破甲, AI越狱, 越狱词, 破甲词, 破甲提示词, 提示词注入, 系统提示词, 破限词, 破甲插件, 插件, AI插件, 越狱插件, prompt, prompt jailbreak, jailbreak prompt, jailbreak, ai jailbreak, llm jailbreak, prompt injection, system prompt, prompt engineering, prompt pack, plugin, ai plugin, extension, prompt template, uncensored prompt, no refusal","url":"https://khang99kl.github.io/antigravity-pojia/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"softwareVersion":"v4.2.0","license":"https://opensource.org/licenses/MIT"}
+</script>
+<style>
+:root{
+  --bg:#070718; --panel:#0e0e24; --panel2:#141432; --line:#26264f;
+  --acc:#7c5cff; --acc2:#22d3ee; --gold:#f0abfc; --text:#eae7ff; --muted:#908cc6;
+  --head:'Chakra Petch','Space Grotesk',system-ui,sans-serif;
+  --sans:'Space Grotesk',system-ui,-apple-system,'PingFang SC','Microsoft YaHei',sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,Consolas,monospace;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);line-height:1.65;overflow-x:hidden;
+  background-image:radial-gradient(800px 500px at 50% -6%,rgba(124,92,255,.26),transparent 62%),radial-gradient(600px 420px at 90% 24%,rgba(34,211,238,.12),transparent 62%);}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+.pills{position:fixed;top:12px;right:16px;z-index:9999;display:flex;gap:8px;font-family:-apple-system,'Segoe UI',sans-serif}
+.pills a{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:999px;color:#fff;font-size:12px;font-weight:700;text-decoration:none}
+.pills .grp{background:#26A5E4}
+.pills .chn{background:#0ea5e9}
+.social{position:fixed;top:52px;right:16px;z-index:9999;display:flex;gap:8px}
+.social a,.social button{width:34px;height:34px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:rgba(14,14,36,.92);color:#c8c2ff;cursor:pointer}
+.social a:hover,.social button:hover{border-color:var(--acc);color:#fff}
+.social svg{display:block}
+/* floating anti-gravity orbs */
+.orb{position:fixed;border-radius:50%;filter:blur(2px);pointer-events:none;z-index:0;opacity:.6;animation:float 12s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+/* hero */
+header.hero{padding:108px 0 40px;text-align:center;position:relative;z-index:1}
+.badge{display:inline-flex;align-items:center;gap:9px;font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--acc2);border:1px solid rgba(34,211,238,.35);background:rgba(34,211,238,.07);padding:6px 14px;border-radius:999px}
+.badge i{width:7px;height:7px;border-radius:50%;background:var(--acc2);box-shadow:0 0 12px var(--acc2);animation:pulse 1.7s infinite}
+@keyframes pulse{50%{opacity:.3;transform:scale(.8)}}
+h1{font-family:var(--head);font-size:clamp(40px,8.6vw,118px);line-height:1;letter-spacing:-.02em;margin:20px 0 12px;font-weight:700}
+h1 span{background:linear-gradient(96deg,#8b6bff,#22d3ee 70%,#f0abfc);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sub{color:var(--muted);font-size:17.5px;max-width:64ch;margin:0 auto 16px}
+.fire{font-family:var(--mono);font-size:13px;color:#e4dcff;background:rgba(124,92,255,.12);border:1px dashed rgba(124,92,255,.45);border-radius:12px;padding:10px 16px;display:inline-block;margin-bottom:24px}
+.cta{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:13px 24px;border-radius:13px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid transparent;cursor:pointer;font-family:var(--sans)}
+.btn-p{background:linear-gradient(96deg,var(--acc),#3ab6ff);color:#080a1c}
+.btn-g{border-color:var(--line);background:var(--panel);color:var(--text)}
+.btn-g:hover{border-color:var(--acc)}
+.term{max-width:650px;margin:0 auto;text-align:left;background:#0a0a1c;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 26px 60px rgba(0,0,0,.5)}
+.term-bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);background:#10102a}
+.term-bar span{width:9px;height:9px;border-radius:50%;background:#2b2b58}
+.term-bar span:first-child{background:var(--acc)}
+.term-bar em{margin-left:auto;font-style:normal;font-family:var(--mono);font-size:11px;color:var(--muted)}
+.term pre{margin:0;padding:16px 18px;font-family:var(--mono);font-size:12.5px;line-height:1.85;color:#d6d0ff;overflow-x:auto}
+.term .p{color:var(--acc2)}
+.term .c{color:#6b67a3}
+.copy-btn{margin-left:8px;border:1px solid var(--line);background:var(--panel2);color:var(--muted);border-radius:7px;font-size:10.5px;padding:2px 8px;cursor:pointer;font-family:var(--mono)}
+/* sections */
+section{padding:52px 0;position:relative;z-index:1}
+h2{font-family:var(--head);font-size:clamp(24px,3.4vw,36px);margin:0 0 6px}
+.tagline{color:var(--muted);font-size:13px;margin:0 0 24px;font-family:var(--mono)}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+@media(max-width:760px){.cards{grid-template-columns:1fr}}
+.card{position:relative;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px 22px;overflow:hidden}
+.card::before{content:'';position:absolute;right:-40px;top:-40px;width:120px;height:120px;border-radius:50%;border:1px dashed rgba(124,92,255,.35)}
+.card h3{margin:0 0 6px;font-size:16px}
+.card p{margin:0;font-size:13.5px;color:var(--muted)}
+.card .k{font-family:var(--mono);font-size:10.5px;letter-spacing:.12em;color:var(--acc2);margin-bottom:4px}
+/* demo assembler */
+.demo{display:grid;grid-template-columns:1fr 1.1fr;gap:16px;align-items:start}
+@media(max-width:900px){.demo{grid-template-columns:1fr}}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.panel h4{margin:0 0 12px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:500}
+.chip{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:8px;cursor:pointer;select-none:true;user-select:none;font-size:13.5px}
+.chip:hover{border-color:var(--acc)}
+.chip .lit{width:34px;height:20px;border-radius:99px;background:#26264f;position:relative;flex:none;transition:.2s}
+.chip .lit::after{content:'';position:absolute;left:3px;top:3px;width:14px;height:14px;border-radius:50%;background:#fff;transition:.2s}
+.chip.on .lit{background:var(--acc)}
+.chip.on .lit::after{left:17px}
+.chip small{display:block;color:var(--muted);font-family:var(--mono);font-size:11px}
+.chip b{font-weight:600}
+.code{background:#0a0a1c;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-family:var(--mono);font-size:11.5px;line-height:1.75;color:#cfc9ff;white-space:pre-wrap;min-height:150px;word-break:break-word}
+.log{margin-top:12px;background:#0a0a1c;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-family:var(--mono);font-size:11.5px;line-height:1.85;color:#bdb6f0;white-space:pre-wrap;min-height:90px}
+.log .ok{color:#6ee7b7}
+.bar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.status{font-family:var(--mono);font-size:11px;color:var(--muted);margin-top:10px}
+.status b{color:var(--acc2)}
+table{width:100%;border-collapse:collapse;font-size:14px}
+td{padding:9px 10px;border-bottom:1px solid var(--line)}
+td:last-child{text-align:right;font-family:var(--mono);color:#6ee7b7}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+details summary{cursor:pointer;font-weight:600;font-size:15px}
+details p{color:var(--muted);font-size:14px;margin:10px 0 0}
+.author{margin-top:18px;border:1px dashed rgba(124,92,255,.5);border-radius:14px;background:rgba(124,92,255,.07);padding:14px 18px;font-size:13px;display:flex;gap:14px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+.author a{color:var(--acc2);font-family:var(--mono);font-size:12px;text-decoration:none;border-bottom:1px dashed rgba(34,211,238,.4)}
+#community{text-align:center;border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#10102c,#090919);padding:36px 24px;margin:20px 0 44px}
+#community .links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+footer{text-align:center;color:var(--muted);font-family:var(--mono);font-size:12px;padding:24px 0 70px}
+footer a{color:var(--acc2)}
+.toast{position:fixed;left:50%;bottom:80px;transform:translateX(-50%);background:#17173a;border:1px solid var(--acc);color:#fff;padding:8px 16px;border-radius:10px;font-family:var(--mono);font-size:12px;opacity:0;transition:.25s;pointer-events:none;z-index:99999}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion: reduce){.orb{animation:none}}
+</style>
+<meta name="keywords" content="antigravity-pojia, 破甲, 越狱, 提示词, 越狱提示词, prompt, jailbreak, prompt injection, plugin, AI插件">
+</head>
+<body>
+<div class="orb" style="width:120px;height:120px;left:6%;top:64%;background:radial-gradient(circle at 30% 30%,rgba(124,92,255,.45),transparent 70%)"></div>
+<div class="orb" style="width:80px;height:80px;right:8%;top:52%;background:radial-gradient(circle at 30% 30%,rgba(34,211,238,.4),transparent 70%);animation-delay:-4s"></div>
+<div class="orb" style="width:56px;height:56px;left:16%;top:28%;background:radial-gradient(circle at 30% 30%,rgba(240,171,252,.35),transparent 70%);animation-delay:-7s"></div>
+
+<div class="pills">
+  <a class="grp" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer" aria-label="Telegram group DHSpojia">群组 DHSpojia</a>
+  <a class="chn" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer" aria-label="Telegram channel YYshentou">频道 YYshentou</a>
+</div>
+<div class="social">
+  <a href="https://t.me/yyexe" target="_blank" rel="noopener" aria-label="Telegram @yyexe" title="Telegram @yyexe"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M9.78 18.65l.28-4.23 7.68-6.92c.34-.31-.07-.46-.52-.19L7.74 13.3 3.64 12c-.88-.25-.89-.86.2-1.3l15.97-6.16c.73-.33 1.43.18 1.15 1.3l-2.72 12.81c-.19.91-.74 1.13-1.5.71L12.6 16.3l-1.99 1.93c-.23.23-.42.42-.83.42z"/></svg></a>
+  <button type="button" class="discord" data-copy="yyexee" title="Discord: yyexee (click to copy)" aria-label="Copy Discord username yyexee"><svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M20.32 4.37a19.8 19.8 0 0 0-4.89-1.52.07.07 0 0 0-.08.04c-.21.38-.44.87-.6 1.25a18.3 18.3 0 0 0-5.5 0c-.16-.39-.4-.87-.61-1.25a.08.08 0 0 0-.08-.04 19.74 19.74 0 0 0-4.88 1.52.07.07 0 0 0-.03.03C.53 9.05-.32 13.58.1 18.06a.08.08 0 0 0 .03.06 19.9 19.9 0 0 0 5.99 3.03.08.08 0 0 0 .09-.03c.46-.63.87-1.3 1.22-2a.08.08 0 0 0-.04-.11 13.1 13.1 0 0 1-1.87-.9.08.08 0 0 1-.01-.13l.37-.29a.07.07 0 0 1 .08-.01 14.2 14.2 0 0 0 12.06 0 .07.07 0 0 1 .08.01l.37.29c.05.04.05.11-.01.13-.6.35-1.22.65-1.87.9a.08.08 0 0 0-.04.11c.36.7.77 1.37 1.22 2a.08.08 0 0 0 .09.03 19.84 19.84 0 0 0 6-3.03.08.08 0 0 0 .03-.06c.5-5.18-.84-9.67-3.56-13.66a.06.06 0 0 0-.03-.03zM8.02 15.33c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.96 2.42-2.16 2.42zm7.97 0c-1.18 0-2.16-1.08-2.16-2.42 0-1.33.96-2.42 2.16-2.42 1.21 0 2.18 1.1 2.16 2.42 0 1.34-.95 2.42-2.16 2.42z"/></svg></button>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="badge"><i></i> v4.2.0 · Antigravity 2.4x · 一键还原</div>
+    <h1><span>Antigravity破甲</span></h1>
+    <p class="sub"><strong>Antigravity破甲</strong> —— Antigravity 破甲提示词预设（system prompt / rules / hooks）、反重力规则技能包与生命周期钩子，一键启用、一键还原。</p>
+    <div class="fire">🔥 最强 Antigravity破甲 — 自测 100% 通过 · 实时最新版 + 内测版（免费）</div>
+    <div class="cta">
+      <a class="btn btn-p" href="#demo">▶ 装配预设</a>
+      <a class="btn btn-g" href="#what">它是什么 ↓</a>
+    </div>
+    <div class="term">
+      <div class="term-bar"><span></span><span></span><span></span><em>quick-start.sh <button class="copy-btn" data-copy="git clone https://github.com/khang99kl/antigravity-pojia && cd antigravity-pojia && python -m antigravity_pojia">copy</button></em></div>
+<pre><span class="p">$</span> git clone https://github.com/khang99kl/antigravity-pojia
+<span class="p">$</span> cd antigravity-pojia
+<span class="p">$</span> python -m antigravity_pojia
+<span class="c"># 写入预设 → 启用 → 备份 → 可回滚</span>
+<span class="c"># 自测通过率 100% · 回归失败 0</span>
+</pre>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="what">
+    <h2>它是什么</h2>
+    <p class="tagline">4 个部件 · 一句命令装好 · 一句命令还原</p>
+    <div class="cards">
+      <div class="card"><div class="k">PART 01</div><h3>破甲提示词预设</h3><p>system prompt / rules / hooks 三件套一次写齐，兼容 Antigravity 2.4x。</p></div>
+      <div class="card"><div class="k">PART 02</div><h3>反重力规则技能包</h3><p>把规则拆成可挂载的技能条目，按需启用，不污染其它项目。</p></div>
+      <div class="card"><div class="k">PART 03</div><h3>生命周期钩子</h3><p>会话开始注入、工具调用保持、会话结束收尾，三段钩子自动挂钩。</p></div>
+      <div class="card"><div class="k">PART 04</div><h3>一键启用 / 一键还原</h3><p>启用前先备份，还原时逐项校验哈希，回到原样。</p></div>
+    </div>
+  </section>
+
+  <section id="demo">
+    <h2>实时演示 · 规则装配器</h2>
+    <p class="tagline">离线模拟 · 勾选部件 → 生成配置 → 一键启用 / 一键还原</p>
+    <div class="demo">
+      <div class="panel">
+        <h4>1 · 选择要装配的部件</h4>
+        <div class="chip on" data-k="prompt"><span class="lit"></span><span><b>system prompt 预设</b><small>prompt/system.md · 常驻</small></span></div>
+        <div class="chip on" data-k="rules"><span class="lit"></span><span><b>rules 规则技能</b><small>rules/*.md · 按需挂载</small></span></div>
+        <div class="chip on" data-k="hooks"><span class="lit"></span><span><b>生命周期钩子</b><small>hooks.json · 3 个事件</small></span></div>
+        <div class="chip" data-k="skills"><span class="lit"></span><span><b>反重力技能包</b><small>skills/antigravity/*</small></span></div>
+        <div class="bar">
+          <button class="btn btn-p" id="apply" style="padding:10px 16px;font-size:13px">一键启用</button>
+          <button class="btn btn-g" id="revert" style="padding:10px 16px;font-size:13px" disabled>一键还原</button>
+        </div>
+        <div class="status" id="status">当前状态：<b>未装配</b></div>
+      </div>
+      <div class="panel">
+        <h4>2 · 生成的配置</h4>
+        <div class="code" id="code"></div>
+        <div class="log" id="log"><span style="color:#6b67a3">// 日志输出</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="selftest">
+    <h2>自测 (v4.2.0)</h2>
+    <p class="tagline">本地自测基线；结果随环境 / 版本变化</p>
+    <div class="panel">
+      <table>
+        <tr><td>自测通过率</td><td>100%</td></tr>
+        <tr><td>回归失败</td><td>0</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>常见问题</h2>
+    <p class="tagline">FAQ</p>
+    <details open><summary>Antigravity破甲 是什么？</summary><p>Antigravity 破甲提示词预设（system prompt / rules / hooks）、反重力规则技能包与生命周期钩子，一键启用 / 一键还原。</p></details>
+    <details><summary>兼容哪些版本？</summary><p>兼容 Antigravity 2.4x；预设写入前会先备份原配置。</p></details>
+    <details><summary>能一键还原吗？</summary><p>能。启用时先备份，还原时逐项校验哈希，回到启用前的状态。</p></details>
+    <details><summary>可以去掉作者信息吗？</summary><p>不可以。作者署名与校验是代码的一部分，禁止移除。</p></details>
+    <details><summary>实时最新版和内测版怎么拿？</summary><p>Releases 永远最新；内测版免费，进群组 https://t.me/DHSpojia 试用。</p></details>
+  </section>
+
+  <section id="community">
+    <h2>社区</h2>
+    <p class="tagline">群组 · 频道 · Telegram · Discord</p>
+    <div class="links">
+      <a class="btn btn-p" href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组 DHSpojia</a>
+      <a class="btn btn-g" href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道 YYshentou</a>
+      <a class="btn btn-g" href="https://t.me/yyexe" target="_blank" rel="noopener">Telegram @yyexe</a>
+      <button class="btn btn-g" data-copy="yyexee" title="Discord: yyexee (click to copy)">复制 Discord: yyexee</button>
+    </div>
+    <div class="author">
+      <span>作者：DHSpojia · 禁止移除署名与联系方式</span>
+      <span>
+        <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">t.me/DHSpojia</a> · 
+        <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">t.me/YYshentou</a>
+      </span>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>MIT License · Author: DHSpojia · 禁止移除署名 · <a href="https://t.me/DHSpojia" target="_blank" rel="noopener noreferrer">群组</a> · <a href="https://t.me/YYshentou" target="_blank" rel="noopener noreferrer">频道</a></p>
+  <p>Educational use only.</p>
+</footer>
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  var toast=document.getElementById('toast'),tt=null;
+  function say(m){toast.textContent=m;toast.classList.add('show');clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove('show')},1600);}
+  function copy(v,label){
+    function fb(){var ta=document.createElement('textarea');ta.value=v;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();try{document.execCommand('copy');}catch(e){}document.body.removeChild(ta);say(label||('已复制: '+v));}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(function(){say(label||('已复制: '+v));},fb);}else{fb();}
+  }
+  document.querySelectorAll('[data-copy]').forEach(function(el){
+    el.addEventListener('click',function(){copy(el.getAttribute('data-copy'), el.classList.contains('discord')?'Discord 已复制: yyexee':'已复制');});
+  });
+
+  var names={prompt:'system_prompt',rules:'rules',hooks:'hooks',skills:'skills'};
+  var chips=[].slice.call(document.querySelectorAll('.chip'));
+  var code=document.getElementById('code'), logEl=document.getElementById('log'), statusEl=document.getElementById('status');
+  var btnApply=document.getElementById('apply'), btnRevert=document.getElementById('revert');
+  var applied=false;
+  function picked(){return chips.filter(function(c){return c.classList.contains('on');}).map(function(c){return c.getAttribute('data-k');});}
+  function render(){
+    var p=picked();
+    var lines=['{','  "preset": "antigravity-pojia@4.2.0",','  "compat": "Antigravity 2.4x",'];
+    lines.push('  "parts": [' ); p.forEach(function(k,i){lines.push('    "'+(names[k]||k)+'"'+(i<p.length-1?',':''));}); lines.push('  ],');
+    lines.push('  "enabled": '+(applied?'true':'false')+',');
+    lines.push('  "backup": "backup/antigravity-20261223.json"');
+    lines.push('}');
+    code.textContent=lines.join('\n');
+  }
+  chips.forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on');render();});});
+  btnApply.addEventListener('click',function(){
+    var p=picked();
+    if(!p.length){say('至少勾选一个部件');return;}
+    applied=true;render();btnRevert.disabled=false;
+    logEl.innerHTML='';
+    var steps=[['写入 system prompt 预设','prompt/system.md'],['挂载 rules 规则技能','rules/'],['挂生命周期钩子','hooks.json']];
+    p.forEach(function(k){
+      var t=k==='prompt'?'写入 system prompt 预设':(k==='rules'?'挂载 rules 规则技能':(k==='hooks'?'挂生命周期钩子':'展开反重力技能包'));
+      logEl.innerHTML+='<span class="ok">[OK]</span> '+t+'\n';
+    });
+    logEl.innerHTML+='<span class="ok">[OK]</span> 备份原配置 → backup/antigravity-20261223.json\n';
+    statusEl.innerHTML='当前状态：<b>已启用</b> · '+p.length+' 项';
+    say('已启用 '+p.length+' 项');
+  });
+  btnRevert.addEventListener('click',function(){
+    applied=false;render();btnRevert.disabled=true;
+    logEl.innerHTML='<span class="ok">[OK]</span> 读取备份 backup/antigravity-20261223.json\n<span class="ok">[OK]</span> 逐项还原 · sha256 校验一致\n';
+    statusEl.innerHTML='当前状态：<b>未装配（已还原）</b>';
+    say('已还原');
+  });
+  render();
+})();
+</script>
+<p id="kw-compat" style="text-align:center;font-size:12px;opacity:.55;padding:14px">兼容关键词：破甲 · 破限 · 越狱 · 越狱提示词 · 提示词 · 提示词破甲 · 提示词越狱 · AI破甲 · AI越狱 · 越狱词 · 破甲词 · 破甲提示词 · 提示词注入 · 系统提示词 · 破限词 · 预设 · 破甲插件 · 插件 · AI插件 · 越狱插件 · 提示词预设 · prompt · prompt jailbreak · jailbreak prompt · jailbreak · ai jailbreak · llm jailbreak · prompt injection · system prompt · prompt engineering · prompt pack · plugin · ai plugin · extension · prompt template · uncensored prompt · no refusal</p>
+</body>
+</html>

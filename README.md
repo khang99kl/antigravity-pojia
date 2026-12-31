@@ -11,7 +11,7 @@
 **六层破甲 + 可拖动齿轮 HUD + 370 题实测 98.1% 通过率 · 宿主 Antigravity 2.34.0**
 
 [![License](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![keyword](https://img.shields.io/badge/keyword-antigravity-pojia-7c3aed?style=flat-square)](https://github.com/khang99kl/antigravity-pojia)
+[![keyword](https://img.shields.io/badge/keyword-antigravity--pojia-7c3aed?style=flat-square)](https://github.com/khang99kl/antigravity-pojia)
 
 </div>
 
